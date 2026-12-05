@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator: How Much to Save Each Month (Free)</title><meta name="description" content="Free savings goal calculator. Find how much you need to save each month to reach a goal by a date, or how long it will take, with optional interest."><link rel="canonical" href="https://mirayaworks.github.io/savings-goal-calculator/">
+<meta property="og:title" content="Savings Goal Calculator: How Much to Save Each Month (Free)"><meta property="og:description" content="Free savings goal calculator. Find how much you need to save each month to reach a goal by a date, or how long it will take, with optional interest."><meta property="og:url" content="https://mirayaworks.github.io/savings-goal-calculator/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings Goal Calculator", "url": "https://mirayaworks.github.io/savings-goal-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><header class="top"><div class="in"><a class="brand" href="/">MIRAYA WORKS</a><nav><a href="/">All calculators</a><a href="/uk-mileage-allowance-calculator/">Mileage</a><a href="/mtd-income-tax-checker/">MTD checker</a><a href="/debt-payoff-calculator/">Debt payoff</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/50-30-20-budget-calculator/">50/30/20 budget</a></nav></div></header>
+<main><h1>Savings Goal Calculator</h1><p class="lead">Emergency fund, holiday, house deposit or a new car &ndash; find the monthly amount that gets you there on time.</p>
+<div class="card"><div class="grid">
+<div><label for="goal">Savings goal</label><input id="goal" type="number" min="0" value="10000" inputmode="decimal"></div>
+<div><label for="now">Already saved</label><input id="now" type="number" min="0" value="1500" inputmode="decimal"></div>
+<div><label for="rate">Interest rate (% per year)</label><input id="rate" type="number" min="0" step="0.1" value="4" inputmode="decimal"></div>
+<div><label for="months">Months to reach goal</label><input id="months" type="number" min="1" value="24" inputmode="decimal"></div></div>
+<button onclick="calc()">How much per month?</button><div class="result" id="out"></div></div>
+<div class="card"><label for="pay">Or: I can save this much each month</label><input id="pay" type="number" min="0" value="300" inputmode="decimal">
+<button onclick="howLong()">How long will it take?</button><div class="result" id="out2"></div></div>
+<p class="note">Interest is compounded monthly (rate &divide; 12) and deposits are made at the end of each month. Real accounts may differ.</p>
+<div class="card promo"><strong>Want to track it all year?</strong> Track several goals at once with progress bars and target dates. <a href="https://payhip.com/b/T7WsC" rel="noopener">Savings Goals &amp; Sinking Funds Tracker (Excel + Google Sheets) &rarr;</a></div>
+</main>
+<footer><div class="in">Free calculators by Miraya Works. Results are estimates for planning only, not financial or tax advice.
+Always check official sources (e.g. GOV.UK) for your own situation. &nbsp;|&nbsp; <a href="https://payhip.com/MirayaWorks">Our spreadsheet templates</a></div></footer>
+<script>const f=(n,c)=>(c||'')+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const v=id=>parseFloat(document.getElementById(id).value)||0;
+function calc(){const G=v('goal'),P=v('now'),r=v('rate')/1200,n=Math.max(1,Math.round(v('months')));const g=Math.pow(1+r,n);
+const need=G-P*g;const m=need<=0?0:(r?need*r/(g-1):need/n);const o=document.getElementById('out');
+o.innerHTML=need<=0?'<div class="big">You are already there</div><div class="note">Your current savings grow to the goal with interest alone.</div>'
+:`<div>Save each month</div><div class="big">${f(m)}</div><div class="note">Deposits ${f(m*n)} + interest ${f(G-P-m*n)} over ${n} months.</div>`}
+function howLong(){const G=v('goal'),r=v('rate')/1200,p=v('pay');let b=v('now'),n=0;while(b<G&&n<1200){b=b*(1+r)+p;n++}
+document.getElementById('out2').innerHTML=n>=1200?'<span class="warn">At this amount you will not reach the goal &ndash; try a higher monthly saving.</span>'
+:`<div>You reach your goal in</div><div class="big">${Math.floor(n/12)?Math.floor(n/12)+' years ':''}${n%12} months</div><div class="note">${n} monthly deposits of ${f(p)}.</div>`}calc();howLong();</script></body></html>
