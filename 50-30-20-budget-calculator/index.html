@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator: Needs, Wants and Savings (Free)</title><meta name="description" content="Free 50/30/20 budget calculator. Enter your monthly take-home pay to split it into needs, wants and savings, then compare with what you actually spend."><link rel="canonical" href="https://mirayaworks.github.io/50-30-20-budget-calculator/">
+<meta property="og:title" content="50/30/20 Budget Calculator: Needs, Wants and Savings (Free)"><meta property="og:description" content="Free 50/30/20 budget calculator. Enter your monthly take-home pay to split it into needs, wants and savings, then compare with what you actually spend."><meta property="og:url" content="https://mirayaworks.github.io/50-30-20-budget-calculator/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "50/30/20 Budget Calculator", "url": "https://mirayaworks.github.io/50-30-20-budget-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><header class="top"><div class="in"><a class="brand" href="/">MIRAYA WORKS</a><nav><a href="/">All calculators</a><a href="/uk-mileage-allowance-calculator/">Mileage</a><a href="/mtd-income-tax-checker/">MTD checker</a><a href="/debt-payoff-calculator/">Debt payoff</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/50-30-20-budget-calculator/">50/30/20 budget</a></nav></div></header>
+<main><h1>50/30/20 Budget Calculator</h1><p class="lead">The 50/30/20 rule splits your take-home pay: 50% for needs, 30% for wants, 20% for savings and extra debt payments.</p>
+<div class="card"><div class="grid"><div><label for="pay">Monthly take-home pay (after tax)</label><input id="pay" type="number" min="0" value="3000" inputmode="decimal"></div></div>
+<h2 style="margin-top:1em">Optional: what you actually spend</h2><div class="grid">
+<div><label for="an">Needs (rent, bills, food, transport)</label><input id="an" type="number" min="0" inputmode="decimal"></div>
+<div><label for="aw">Wants (eating out, shopping, subscriptions)</label><input id="aw" type="number" min="0" inputmode="decimal"></div>
+<div><label for="as">Savings and extra debt payments</label><input id="as" type="number" min="0" inputmode="decimal"></div></div>
+<button onclick="calc()">Calculate</button><div class="result" id="out"></div></div>
+<h2>What counts as a need?</h2><p>Needs are what you must pay to live and work: housing, utilities, groceries, insurance, transport to work and minimum debt payments. Wants are everything you could cut back on. Savings include your emergency fund, retirement and any payment above the minimum on debts.</p>
+<p class="note">50/30/20 is a starting point, not a strict rule. In high-rent areas needs often take more than 50%; then aim to keep wants lower.</p>
+<div class="card promo"><strong>Want to track it all year?</strong> Plan every month of the year, track spending by category and see where your money goes. <a href="https://payhip.com/b/xF3Yo" rel="noopener">Monthly Budget Planner (Excel + Google Sheets) &rarr;</a></div>
+</main>
+<footer><div class="in">Free calculators by Miraya Works. Results are estimates for planning only, not financial or tax advice.
+Always check official sources (e.g. GOV.UK) for your own situation. &nbsp;|&nbsp; <a href="https://payhip.com/MirayaWorks">Our spreadsheet templates</a></div></footer>
+<script>const f=(n,c)=>(c||'')+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const v=id=>parseFloat(document.getElementById(id).value)||0;
+function calc(){const p=v('pay'),t=[['Needs',.5,'an'],['Wants',.3,'aw'],['Savings',.2,'as']];
+let h='<div class="tablewrap"><table><tr><th></th><th>Target</th><th>You spend</th><th>Difference</th></tr>';
+t.forEach(([n,s,id])=>{const tg=p*s,a=document.getElementById(id).value;const has=a!=='';const d=has?(n==='Savings'?parseFloat(a)-tg:tg-parseFloat(a)):null;
+h+=`<tr><td><strong>${n}</strong> (${s*100}%)</td><td>${f(tg)}</td><td>${has?f(a):'&ndash;'}</td><td>${d===null?'&ndash;':(d>=0?'<span>on track</span>':'<span class="warn">'+f(-d)+(n==='Savings'?' short':' over')+'</span>')}</td></tr>`});
+document.getElementById('out').innerHTML=h+'</table></div>'}calc();</script></body></html>
