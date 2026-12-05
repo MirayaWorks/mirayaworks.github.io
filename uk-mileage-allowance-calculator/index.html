@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Mileage Allowance Calculator (45p / 25p HMRC rates) | Free</title><meta name="description" content="Work out your HMRC simplified mileage claim: 45p a mile for the first 10,000 business miles, 25p after, 24p motorcycles, 20p bicycles."><link rel="canonical" href="https://mirayaworks.github.io/uk-mileage-allowance-calculator/">
+<meta property="og:title" content="UK Mileage Allowance Calculator (45p / 25p HMRC rates) | Free"><meta property="og:description" content="Work out your HMRC simplified mileage claim: 45p a mile for the first 10,000 business miles, 25p after, 24p motorcycles, 20p bicycles."><meta property="og:url" content="https://mirayaworks.github.io/uk-mileage-allowance-calculator/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UK Mileage Allowance Calculator", "url": "https://mirayaworks.github.io/uk-mileage-allowance-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><header class="top"><div class="in"><a class="brand" href="/">MIRAYA WORKS</a><nav><a href="/">All calculators</a><a href="/uk-mileage-allowance-calculator/">Mileage</a><a href="/mtd-income-tax-checker/">MTD checker</a><a href="/debt-payoff-calculator/">Debt payoff</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/50-30-20-budget-calculator/">50/30/20 budget</a></nav></div></header>
+<main><h1>UK Mileage Allowance Calculator</h1><p class="lead">Self-employed or claiming mileage for work? Enter your business miles and get your HMRC simplified-rate amount in seconds.</p>
+<div class="card"><div class="grid">
+<div><label for="veh">Vehicle</label><select id="veh"><option value="car">Car or van</option><option value="moto">Motorcycle</option><option value="bike">Bicycle</option></select></div>
+<div><label for="before">Business miles already claimed this tax year</label><input id="before" type="number" min="0" value="0" inputmode="decimal"></div>
+<div><label for="miles">Business miles to claim now</label><input id="miles" type="number" min="0" value="12000" inputmode="decimal"></div></div>
+<button onclick="calc()">Calculate</button><div class="result" id="out"></div></div>
+<h2>HMRC approved mileage rates</h2><div class="tablewrap"><table><tr><th>Vehicle</th><th>First 10,000 business miles in the tax year</th><th>Above 10,000 miles</th></tr>
+<tr><td>Cars and vans</td><td>45p a mile</td><td>25p a mile</td></tr><tr><td>Motorcycles</td><td>24p a mile</td><td>24p a mile</td></tr><tr><td>Bicycles</td><td>20p a mile</td><td>20p a mile</td></tr></table></div>
+<p class="note">The tax year runs 6 April to 5 April. The 10,000-mile limit counts all business miles in a car or van in that tax year, which is why the calculator asks for miles already claimed.
+If you use the flat rate you cannot also claim the actual running costs (fuel, insurance, repairs) of the same vehicle. Rates: <a href="https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles-">GOV.UK simplified expenses</a>.</p>
+<h2>Example</h2><p>A sole trader drives 12,000 business miles in a car: 10,000 &times; 45p = &pound;4,500, plus 2,000 &times; 25p = &pound;500. Total claim &pound;5,000.</p>
+<div class="card promo"><strong>Want to track it all year?</strong> Log every journey and get the running total automatically. <a href="https://payhip.com/b/JkYcy" rel="noopener">Mileage Log &amp; Vehicle Expense Tracker (Excel + Google Sheets) &rarr;</a></div>
+</main>
+<footer><div class="in">Free calculators by Miraya Works. Results are estimates for planning only, not financial or tax advice.
+Always check official sources (e.g. GOV.UK) for your own situation. &nbsp;|&nbsp; <a href="https://payhip.com/MirayaWorks">Our spreadsheet templates</a></div></footer>
+<script>const f=(n,c)=>(c||'')+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const v=id=>parseFloat(document.getElementById(id).value)||0;
+function calc(){const t=document.getElementById('veh').value,b=Math.max(0,v('before')),m=Math.max(0,v('miles'));let amt,txt;
+if(t==='car'){const hi=Math.max(0,Math.min(m,10000-b)),lo=m-hi;amt=hi*0.45+lo*0.25;txt=`${hi.toLocaleString()} miles at 45p = ${f(hi*0.45,'£')}<br>${lo.toLocaleString()} miles at 25p = ${f(lo*0.25,'£')}`}
+else{const r=t==='moto'?0.24:0.20;amt=m*r;txt=`${m.toLocaleString()} miles at ${r*100}p`}
+document.getElementById('out').innerHTML=`<div>Your mileage claim</div><div class="big">${f(amt,'£')}</div><div class="note">${txt}</div>`}calc();</script></body></html>
