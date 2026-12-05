@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt Payoff Calculator: Snowball vs Avalanche (Free, No Sign-up)</title><meta name="description" content="Free debt payoff calculator. Enter your debts, interest rates and minimum payments, add an extra monthly amount and compare the snowball and avalanche methods."><link rel="canonical" href="https://mirayaworks.github.io/debt-payoff-calculator/">
+<meta property="og:title" content="Debt Payoff Calculator: Snowball vs Avalanche (Free, No Sign-up)"><meta property="og:description" content="Free debt payoff calculator. Enter your debts, interest rates and minimum payments, add an extra monthly amount and compare the snowball and avalanche methods."><meta property="og:url" content="https://mirayaworks.github.io/debt-payoff-calculator/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Debt Payoff Calculator (Snowball vs Avalanche)", "url": "https://mirayaworks.github.io/debt-payoff-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script></head>
+<body><header class="top"><div class="in"><a class="brand" href="/">MIRAYA WORKS</a><nav><a href="/">All calculators</a><a href="/uk-mileage-allowance-calculator/">Mileage</a><a href="/mtd-income-tax-checker/">MTD checker</a><a href="/debt-payoff-calculator/">Debt payoff</a><a href="/savings-goal-calculator/">Savings goal</a><a href="/50-30-20-budget-calculator/">50/30/20 budget</a></nav></div></header>
+<main><h1>Debt Payoff Calculator (Snowball vs Avalanche)</h1><p class="lead">List your debts, add what extra you can pay each month, and see your debt-free date and total interest for both methods.</p>
+<div class="card"><div class="tablewrap"><table class="debts" id="debts"><tr><th>Debt name</th><th>Balance</th><th>Interest rate (APR %)</th><th>Minimum payment / month</th></tr></table></div>
+<button class="ghost" onclick="addRow()">+ Add debt</button><div class="grid"><div><label for="extra">Extra payment each month</label><input id="extra" type="number" min="0" value="200" inputmode="decimal"></div></div>
+<button onclick="calc()">Calculate</button><div class="result" id="out"></div></div>
+<h2>Snowball or avalanche?</h2><p><strong>Snowball</strong> pays the smallest balance first. You clear debts sooner, which keeps you motivated. <strong>Avalanche</strong> pays the highest interest rate first, which usually costs the least interest.
+In both, you keep paying every minimum, and when one debt is paid off its payment rolls on to the next one.</p>
+<p class="note">Interest is estimated monthly (APR &divide; 12) and payments are assumed on time with no new borrowing. Real lenders may calculate interest differently.</p>
+<div class="card promo"><strong>Want to track it all year?</strong> Month-by-month schedule for every debt, progress chart and your payoff order. <a href="https://payhip.com/b/DCM9Q" rel="noopener">Debt Payoff Planner (Excel + Google Sheets) &rarr;</a></div>
+</main>
+<footer><div class="in">Free calculators by Miraya Works. Results are estimates for planning only, not financial or tax advice.
+Always check official sources (e.g. GOV.UK) for your own situation. &nbsp;|&nbsp; <a href="https://payhip.com/MirayaWorks">Our spreadsheet templates</a></div></footer>
+<script>const f=(n,c)=>(c||'')+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const v=id=>parseFloat(document.getElementById(id).value)||0;
+const seed=[['Credit card',4500,24.9,110],['Car loan',8200,7.5,240],['Store card',900,19.9,30]];
+function addRow(d){d=d||['',0,0,0];const t=document.getElementById('debts'),r=t.insertRow();d.forEach((x,i)=>{const c=r.insertCell();const e=document.createElement('input');if(i){e.type='number';e.min=0;e.inputMode='decimal'}e.value=x;c.appendChild(e)})}
+seed.forEach(addRow);
+function read(){return[...document.querySelectorAll('#debts tr')].slice(1).map(r=>{const i=r.querySelectorAll('input');return{n:i[0].value||'Debt',b:parseFloat(i[1].value)||0,a:(parseFloat(i[2].value)||0)/1200,m:parseFloat(i[3].value)||0}}).filter(d=>d.b>0)}
+function sim(ds,ex,key){ds=ds.map(d=>({...d}));let mo=0,int=0;const order=[];const budget=ds.reduce((s,d)=>s+d.m,0)+ex;
+while(ds.some(d=>d.b>0.005)&&mo<1200){mo++;ds.forEach(d=>{if(d.b>0){const i=d.b*d.a;d.b+=i;int+=i}});let left=budget;
+ds.forEach(d=>{if(d.b>0){const p=Math.min(d.m,d.b);d.b-=p;left-=p}});
+const live=ds.filter(d=>d.b>0.005).sort(key);for(const d of live){if(left<=0)break;const p=Math.min(left,d.b);d.b-=p;left-=p}
+ds.forEach(d=>{if(d.b<=0.005&&!d.done){d.done=mo;order.push(`${d.n} (month ${mo})`)}});
+if(mo===1&&ds.every(d=>d.b>0)&&budget<=ds.reduce((s,d)=>s+d.b*d.a,0))return null}
+return mo>=1200?null:{mo,int,order}}
+function yrs(m){const y=Math.floor(m/12),r=m%12;return(y?y+' yr ':'')+r+' mo'}
+function calc(){const ds=read(),ex=Math.max(0,v('extra')),o=document.getElementById('out');if(!ds.length){o.innerHTML='Add at least one debt.';return}
+const sn=sim(ds,ex,(x,y)=>x.b-y.b),av=sim(ds,ex,(x,y)=>y.a-x.a),mn=sim(ds,0,(x,y)=>x.b-y.b);
+if(!sn||!av){o.innerHTML='<span class="warn">With these payments the debts never get paid off &ndash; the payments do not cover the interest. Increase the minimums or the extra amount.</span>';return}
+const row=(n,r)=>`<tr><td>${n}</td><td>${yrs(r.mo)}</td><td>${f(r.int)}</td><td>${r.order.join('<br>')}</td></tr>`;
+o.innerHTML=`<div class="tablewrap"><table><tr><th>Method</th><th>Debt-free in</th><th>Total interest</th><th>Payoff order</th></tr>${row('Snowball',sn)}${row('Avalanche',av)}${mn&&ex>0?row('No extra payment',mn):''}</table></div>`
++(mn&&ex>0?`<p class="note">Paying ${f(ex)} extra a month saves about ${f(mn.int-Math.min(sn.int,av.int))} in interest compared with no extra payment.</p>`:'')}
+calc();</script></body></html>
