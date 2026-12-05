@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mirayaworks.github.io/sitemap.xml
