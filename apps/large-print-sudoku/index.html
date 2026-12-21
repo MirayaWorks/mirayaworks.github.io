@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Large Print Sudoku - Miraya Works</title>
+<meta name="description" content="Large Print Sudoku for seniors: big clear numbers, high-contrast colours, no ads, no timer pressure, works offline.">
+<meta name="theme-color" content="#1F3864">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#ffffff;--fg:#111827;--grid:#1F3864;--thin:#9aa6bd;--given:#111827;--entry:#1d4ed8;--sel:#fde68a;--peer:#e8eefb;--same:#bfdbfe;--bad:#dc2626;--btn:#1F3864;--btnfg:#fff;--soft:#eef2f8;--ok:#4E8F3A;--fs:1}
+body.dark{--bg:#0b0f17;--fg:#f3f4f6;--grid:#e5e7eb;--thin:#4b5563;--given:#f9fafb;--entry:#7dd3fc;--sel:#854d0e;--peer:#1f2937;--same:#1e3a8a;--bad:#f87171;--btn:#e5e7eb;--btnfg:#0b0f17;--soft:#1f2937;--ok:#86efac}
+body.yellow{--bg:#000000;--fg:#ffff00;--grid:#ffff00;--thin:#8a8a00;--given:#ffff00;--entry:#00ffff;--sel:#5b3c00;--peer:#1a1a00;--same:#003a5c;--bad:#ff6b6b;--btn:#ffff00;--btnfg:#000;--soft:#1a1a00;--ok:#7CFC00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px}
+header{width:100%;max-width:1100px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:calc(26px*var(--fs));font-weight:700}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:10px}
+.sub{font-size:calc(16px*var(--fs));opacity:.8}
+main{width:100%;max-width:1100px;display:flex;gap:22px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#board{display:grid;grid-template-columns:repeat(9,1fr);width:min(92vw,78vh,680px);aspect-ratio:1;border:5px solid var(--grid);background:var(--grid);gap:0;user-select:none}
+.c{background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:calc(min(92vw,78vh,680px)/9*0.66*var(--fs));line-height:1;cursor:pointer;border-right:1px solid var(--thin);border-bottom:1px solid var(--thin);position:relative;font-weight:600;color:var(--entry)}
+.c.g{color:var(--given);font-weight:800}
+.c:nth-child(9n){border-right:none}.c:nth-child(9n+3),.c:nth-child(9n+6){border-right:4px solid var(--grid)}
+.c:nth-child(n+19):nth-child(-n+27),.c:nth-child(n+46):nth-child(-n+54){border-bottom:4px solid var(--grid)}
+.c:nth-child(n+73){border-bottom:none}
+.c.peer{background:var(--peer)}.c.same{background:var(--same)}.c.sel{background:var(--sel)}
+.c.bad{color:var(--bad);text-decoration:underline wavy var(--bad)}
+.notes{position:absolute;inset:4%;display:grid;grid-template-columns:repeat(3,1fr);font-size:calc(min(92vw,78vh,680px)/9*0.24*var(--fs));font-weight:600;color:var(--fg);opacity:.8}
+.notes span{display:flex;align-items:center;justify-content:center}
+aside{display:flex;flex-direction:column;gap:12px;width:min(92vw,360px)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button,select{font:inherit;font-size:calc(24px*var(--fs));border-radius:14px;border:3px solid var(--btn);background:var(--btn);color:var(--btnfg);padding:12px 8px;cursor:pointer;min-height:64px;font-weight:700}
+button.alt,select{background:var(--bg);color:var(--fg)}
+button.on{outline:5px solid var(--ok);outline-offset:2px}
+button:focus-visible,select:focus-visible,.c:focus-visible{outline:5px solid var(--ok);outline-offset:2px}
+.pad button{font-size:calc(34px*var(--fs));min-height:76px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.msg{font-size:calc(22px*var(--fs));min-height:1.4em;text-align:center;font-weight:600}
+.small{font-size:calc(17px*var(--fs));opacity:.85}
+dialog{border:4px solid var(--grid);border-radius:18px;background:var(--bg);color:var(--fg);max-width:min(92vw,640px);font-size:calc(20px*var(--fs))}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+a{color:var(--entry)}
+footer{margin-top:18px;font-size:calc(15px*var(--fs));opacity:.75;text-align:center}
+@media print{header,aside,footer{display:none}body{padding:0}#board{width:18cm;border-color:#000;background:#000}.c{background:#fff!important;color:#000!important;font-size:1.3cm}.c:not(.g){color:transparent!important}.notes{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon-192.png" alt=""><div><h1>Large Print Sudoku</h1><div class="sub">by Miraya Works · big numbers, no ads, no rush</div></div></div>
+  <div class="row3" style="width:min(92vw,420px)">
+    <button class="alt" id="fsDown" aria-label="Smaller text">A−</button>
+    <button class="alt" id="fsUp" aria-label="Bigger text">A+</button>
+    <button class="alt" id="theme" aria-label="Change colours">Colours</button>
+  </div>
+</header>
+<main>
+  <div id="board" role="grid" aria-label="Sudoku board"></div>
+  <aside>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="pad" id="pad"></div>
+    <div class="row">
+      <button class="alt" id="erase">Erase</button>
+      <button class="alt" id="notesBtn" aria-pressed="false">Notes: Off</button>
+    </div>
+    <div class="row">
+      <button class="alt" id="undo">Undo</button>
+      <button class="alt" id="hint">Hint</button>
+    </div>
+    <div class="row">
+      <button class="alt" id="check">Check</button>
+      <button class="alt" id="help">How to play</button>
+    </div>
+    <select id="level" aria-label="Difficulty">
+      <option value="gentle">Gentle (very easy)</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <div class="row">
+      <button id="newGame">New puzzle</button>
+      <button class="alt" id="print">Print</button>
+    </div>
+    <div class="small" id="stats"></div>
+  </aside>
+</main>
+<footer>Your game is saved on this device automatically. Prefer paper? Our <a href="https://www.amazon.com/dp/B0HTV1KCDV" target="_blank" rel="noopener">Large Print Sudoku book</a> has 200 big puzzles. · <a href="privacy.html">Privacy</a></footer>
+
+<dialog id="dlg"><div id="dlgBody"></div><p><button id="dlgClose">OK</button></p></dialog>
+
+<script>
+"use strict";
+// ---------- puzzle engine: solved grid -> remove cells while the solution stays unique ----------
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ROW=i=>Math.floor(i/9), COL=i=>i%9, BOX=i=>Math.floor(ROW(i)/3)*3+Math.floor(COL(i)/3);
+const PEERS=[];for(let i=0;i<81;i++){const s=new Set();for(let j=0;j<81;j++)if(j!==i&&(ROW(j)===ROW(i)||COL(j)===COL(i)||BOX(j)===BOX(i)))s.add(j);PEERS.push([...s])}
+function cands(g,i){const used=new Set();for(const p of PEERS[i])if(g[p])used.add(g[p]);const out=[];for(let d=1;d<=9;d++)if(!used.has(d))out.push(d);return out}
+function solveCount(g,limit){ // counts solutions up to limit (MRV backtracking)
+  let best=-1,bc=null;
+  for(let i=0;i<81;i++)if(!g[i]){const c=cands(g,i);if(!c.length)return 0;if(!bc||c.length<bc.length){best=i;bc=c;if(c.length===1)break}}
+  if(best<0)return 1;
+  let n=0;for(const d of bc){g[best]=d;n+=solveCount(g,limit-n);if(n>=limit)break}g[best]=0;return n}
+function fill(g){let best=-1,bc=null;for(let i=0;i<81;i++)if(!g[i]){const c=cands(g,i);if(!c.length)return false;if(!bc||c.length<bc.length){best=i;bc=c}}
+  if(best<0)return true;for(const d of shuffle(bc)){g[best]=d;if(fill(g))return true}g[best]=0;return false}
+const CLUES={gentle:46,easy:38,medium:31,hard:26};
+function carve(sol,target){
+  const p=sol.slice();let filled=81;
+  for(const i of shuffle([...Array(81).keys()])){            // pass 1: symmetric pairs (looks nicer)
+    if(filled<=target)break;const j=80-i;if(!p[i]||!p[j])continue;
+    const keep=[p[i],p[j]];p[i]=0;p[j]=0;
+    if(solveCount(p.slice(),2)!==1){p[i]=keep[0];p[j]=keep[1]}else filled-=(i===j?1:2)}
+  for(const i of shuffle([...Array(81).keys()])){            // pass 2: single cells until the target
+    if(filled<=target)break;if(!p[i])continue;
+    const k=p[i];p[i]=0;if(solveCount(p.slice(),2)!==1)p[i]=k;else filled--}
+  return p;
+}
+function makePuzzle(level){
+  const target=CLUES[level]||38;let best=null;
+  for(let t=0;t<6;t++){                                        // a few tries, keep the one closest to the target
+    const sol=new Array(81).fill(0);fill(sol);const p=carve(sol,target);
+    const n=p.filter(x=>x).length;if(!best||n<best.n)best={n,puzzle:p,solution:sol};if(n<=target)break}
+  return {puzzle:best.puzzle,solution:best.solution};
+}
+// ---------- state ----------
+const KEY="mw-lps-v1";
+let S=null, sel=-1, notesMode=false;
+const $=id=>document.getElementById(id), board=$("board");
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.puzzle&&s.solution)return s}catch(e){}return null}
+function newGame(level){
+  $("msg").textContent="Making a new puzzle…";
+  setTimeout(()=>{const {puzzle,solution}=makePuzzle(level);
+    S=Object.assign({stats:(S&&S.stats)||{won:0},fs:(S&&S.fs)||1,theme:(S&&S.theme)||"light",check:(S&&S.check)!==false},
+      {level,puzzle,solution,grid:puzzle.slice(),notes:Array.from({length:81},()=>[]),hist:[],hints:0,done:false});
+    sel=puzzle.findIndex(v=>!v);save();render();$("msg").textContent="New "+label(level)+" puzzle. Good luck!"},30)}
+function label(l){return {gentle:"Gentle",easy:"Easy",medium:"Medium",hard:"Hard"}[l]}
+// ---------- UI ----------
+for(let i=0;i<81;i++){const d=document.createElement("div");d.className="c";d.tabIndex=-1;d.setAttribute("role","gridcell");d.onclick=()=>{sel=i;render()};board.appendChild(d)}
+for(let n=1;n<=9;n++){const b=document.createElement("button");b.textContent=n;b.onclick=()=>enter(n);$("pad").appendChild(b)}
+function render(){
+  document.body.className=S.theme==="light"?"":S.theme;document.documentElement.style.setProperty("--fs",S.fs);
+  $("level").value=S.level;$("notesBtn").textContent="Notes: "+(notesMode?"On":"Off");$("notesBtn").classList.toggle("on",notesMode);$("notesBtn").setAttribute("aria-pressed",notesMode);
+  const v=sel>=0?S.grid[sel]:0;
+  [...board.children].forEach((d,i)=>{
+    const g=S.puzzle[i]!==0,val=S.grid[i];
+    d.className="c"+(g?" g":"")+(i===sel?" sel":(sel>=0&&PEERS[sel].includes(i)?" peer":""))+(v&&val===v&&i!==sel?" same":"")+(S.check&&!g&&val&&val!==S.solution[i]?" bad":"");
+    if(val){d.textContent=val}else if(S.notes[i].length){d.innerHTML='<div class="notes">'+[1,2,3,4,5,6,7,8,9].map(n=>'<span>'+(S.notes[i].includes(n)?n:"")+'</span>').join("")+'</div>'}else d.textContent="";
+    d.setAttribute("aria-label","Row "+(ROW(i)+1)+", column "+(COL(i)+1)+": "+(val||"empty")+(g?" (given)":""))});
+  const left=S.grid.filter(x=>!x).length;
+  $("stats").textContent=label(S.level)+" · "+left+" squares left · puzzles solved: "+S.stats.won+(S.hints?" · hints used: "+S.hints:"");
+  $("check").textContent="Mistakes: "+(S.check?"Show":"Hide");
+}
+function enter(n){
+  if(S.done||sel<0||S.puzzle[sel])return;
+  if(notesMode&&!S.grid[sel]){const a=S.notes[sel];S.hist.push({i:sel,v:S.grid[sel],n:a.slice()});const k=a.indexOf(n);k>=0?a.splice(k,1):a.push(n);save();render();return}
+  S.hist.push({i:sel,v:S.grid[sel],n:S.notes[sel].slice()});
+  S.grid[sel]=S.grid[sel]===n?0:n;S.notes[sel]=[];
+  if(S.grid[sel])for(const p of PEERS[sel]){const k=S.notes[p].indexOf(n);if(k>=0)S.notes[p].splice(k,1)}
+  save();render();won()}
+function won(){if(S.grid.every((v,i)=>v===S.solution[i])&&!S.done){S.done=true;S.stats.won++;save();render();
+  $("msg").textContent="Well done! Puzzle solved.";show("<h2>Well done! 🎉</h2><p>You solved this "+label(S.level)+" puzzle"+(S.hints?" with "+S.hints+" hint(s)":" without hints")+".</p><p>Press <b>New puzzle</b> for another one.</p>")}}
+function show(h){$("dlgBody").innerHTML=h;$("dlg").showModal()}
+$("dlgClose").onclick=()=>$("dlg").close();
+$("erase").onclick=()=>{if(sel<0||S.puzzle[sel]||S.done)return;S.hist.push({i:sel,v:S.grid[sel],n:S.notes[sel].slice()});S.grid[sel]=0;S.notes[sel]=[];save();render()};
+$("undo").onclick=()=>{const h=S.hist.pop();if(!h)return;S.grid[h.i]=h.v;S.notes[h.i]=h.n;sel=h.i;S.done=false;save();render()};
+$("notesBtn").onclick=()=>{notesMode=!notesMode;render()};
+$("hint").onclick=()=>{if(S.done)return;let i=(sel>=0&&!S.puzzle[sel]&&S.grid[sel]!==S.solution[sel])?sel:S.grid.findIndex((v,k)=>v!==S.solution[k]);if(i<0)return;
+  S.hist.push({i,v:S.grid[i],n:S.notes[i].slice()});S.grid[i]=S.solution[i];S.notes[i]=[];S.hints++;sel=i;save();render();$("msg").textContent="Hint: row "+(ROW(i)+1)+", column "+(COL(i)+1)+" is "+S.solution[i]+".";won()};
+$("check").onclick=()=>{S.check=!S.check;save();render();$("msg").textContent=S.check?"Wrong numbers are shown in red.":"Mistakes are hidden."};
+$("newGame").onclick=()=>{if(S.done||S.grid.every((v,i)=>v===S.puzzle[i])||confirm("Start a new puzzle? This one will be lost."))newGame($("level").value)};
+$("level").onchange=()=>{if(S.grid.every((v,i)=>v===S.puzzle[i])||confirm("Start a new "+label($("level").value)+" puzzle? This one will be lost."))newGame($("level").value);else $("level").value=S.level};
+$("fsUp").onclick=()=>{S.fs=Math.min(1.4,+(S.fs+0.1).toFixed(1));save();render()};
+$("fsDown").onclick=()=>{S.fs=Math.max(0.7,+(S.fs-0.1).toFixed(1));save();render()};
+$("theme").onclick=()=>{S.theme={light:"dark",dark:"yellow",yellow:"light"}[S.theme];save();render();$("msg").textContent={light:"Colours: white",dark:"Colours: dark",yellow:"Colours: yellow on black (high contrast)"}[S.theme]};
+$("print").onclick=()=>window.print();
+$("help").onclick=()=>show("<h2>How to play</h2><p>Fill every row, every column and every 3×3 box with the numbers 1 to 9. Each number appears once in each.</p><p><b>Tap a square</b>, then tap a number. Tap the same number again to remove it.</p><p><b>Notes</b>: turn on to pencil in small possible numbers.</p><p><b>Hint</b> fills one square. <b>Undo</b> takes back your last move.</p><p><b>A+ / A−</b> change the size of the text. <b>Colours</b> switches white, dark and yellow-on-black.</p><p>Keyboard: arrow keys move, 1-9 enter, Backspace erases, N turns notes on or off.</p>");
+document.addEventListener("keydown",e=>{if($("dlg").open)return;
+  if(e.key>="1"&&e.key<="9"){enter(+e.key);e.preventDefault();return}
+  if(e.key==="Backspace"||e.key==="Delete"||e.key==="0"){$("erase").click();e.preventDefault();return}
+  if(e.key==="n"||e.key==="N"){$("notesBtn").click();return}
+  if(e.ctrlKey&&(e.key==="z"||e.key==="Z")){$("undo").click();return}
+  const mv={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];
+  if(mv!==undefined){e.preventDefault();if(sel<0)sel=0;else{const r=ROW(sel),c=COL(sel);
+    if(mv===-9&&r>0)sel-=9;if(mv===9&&r<8)sel+=9;if(mv===-1&&c>0)sel--;if(mv===1&&c<8)sel++}render()}});
+S=load();if(S){sel=S.grid.findIndex(v=>!v);render();$("msg").textContent=S.done?"Puzzle solved. Press New puzzle for another.":"Welcome back! Your puzzle is where you left it."}else{S={stats:{won:0},fs:1,theme:"light",check:true};newGame("easy")}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
